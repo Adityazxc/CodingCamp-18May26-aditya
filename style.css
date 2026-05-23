@@ -1,0 +1,490 @@
+/* ============================================================
+   Design Tokens — CSS Custom Properties
+   Requirements: 10.3, 10.4
+   ============================================================ */
+:root {
+  --color-bg:      #0f172a;
+  --color-surface: #1e293b;
+  --color-border:  #334155;
+  --color-accent:  #6366f1;
+  --color-text:    #f1f5f9;
+  --color-muted:   #94a3b8;
+  --color-success: #22c55e;
+  --color-danger:  #ef4444;
+  --radius:        0.75rem;
+  --shadow:        0 4px 24px rgba(0,0,0,0.4);
+  --font-mono:     'Courier New', monospace;
+  --font-sans:     system-ui, sans-serif;
+}
+
+/* ============================================================
+   Reset
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ============================================================
+   Base — body
+   Requirements: 10.3, 10.4
+   ============================================================ */
+body {
+  background-color: var(--color-bg);
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  min-height: 100vh;
+}
+
+/* ============================================================
+   Layout — App Grid
+   Requirements: 10.4, 10.5
+   ============================================================ */
+#app {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  padding: 1.5rem;
+  max-width: 1920px;
+  margin: 0 auto;
+}
+
+@media (max-width: 767px) {
+  #app {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+    gap: 1rem;
+  }
+}
+
+/* ============================================================
+   Widget Cards
+   Requirements: 10.3, 10.4
+   ============================================================ */
+#app section {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+#app section h2 {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-bottom: 0.25rem;
+}
+
+/* ============================================================
+   Greeting Widget
+   Requirements: 1.1, 1.2, 10.3
+   ============================================================ */
+#greeting-widget {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+#greeting-time {
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+#greeting-date {
+  font-size: 1rem;
+  color: var(--color-muted);
+  margin-top: 0.25rem;
+}
+
+#greeting-text {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  margin-top: 0.5rem;
+}
+
+/* ============================================================
+   Focus Timer Widget
+   Requirements: 2.1, 2.7
+   ============================================================ */
+#timer-widget {
+  align-items: center;
+  text-align: center;
+}
+
+#timer-display {
+  font-family: var(--font-mono);
+  font-size: 4rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--color-text);
+  line-height: 1;
+}
+
+#timer-controls {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+#timer-controls button {
+  padding: 0.5rem 1.25rem;
+  border: none;
+  border-radius: calc(var(--radius) / 2);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 80ms ease, opacity 80ms ease;
+}
+
+#timer-start {
+  background-color: var(--color-accent);
+  color: #fff;
+}
+
+#timer-start:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+#timer-stop {
+  background-color: var(--color-border);
+  color: var(--color-text);
+}
+
+#timer-reset {
+  background-color: var(--color-danger);
+  color: #fff;
+}
+
+/* ============================================================
+   Todo List Widget
+   Requirements: 3.1, 3.4, 5.2, 5.3
+   ============================================================ */
+#todo-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+#todo-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: calc(var(--radius) / 2);
+  color: var(--color-text);
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+}
+
+#todo-input::placeholder {
+  color: var(--color-muted);
+}
+
+#todo-form button[type="submit"] {
+  padding: 0.5rem 1rem;
+  background-color: var(--color-accent);
+  color: #fff;
+  border: none;
+  border-radius: calc(var(--radius) / 2);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 80ms ease;
+}
+
+#todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+#todo-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: calc(var(--radius) / 2);
+}
+
+#todo-list li .todo-description {
+  flex: 1;
+  font-size: 0.9rem;
+  word-break: break-word;
+}
+
+#todo-list li.completed .todo-description {
+  text-decoration: line-through;
+  color: var(--color-muted);
+}
+
+#todo-list li button {
+  padding: 0.25rem 0.5rem;
+  border: none;
+  border-radius: calc(var(--radius) / 3);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: background-color 80ms ease;
+}
+
+#todo-list li button[data-action="toggle"] {
+  background-color: var(--color-border);
+  color: var(--color-text);
+  min-width: 1.75rem;
+}
+
+#todo-list li.completed button[data-action="toggle"] {
+  background-color: var(--color-success);
+  color: #fff;
+}
+
+#todo-list li button[data-action="edit"] {
+  background-color: var(--color-border);
+  color: var(--color-text);
+}
+
+#todo-list li button[data-action="delete"] {
+  background-color: var(--color-danger);
+  color: #fff;
+}
+
+/* Inline edit input */
+#todo-list li input[type="text"] {
+  flex: 1;
+  padding: 0.25rem 0.5rem;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-accent);
+  border-radius: calc(var(--radius) / 3);
+  color: var(--color-text);
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+}
+
+/* Error messages */
+.error-msg {
+  display: block;
+  width: 100%;
+  font-size: 0.8rem;
+  color: var(--color-danger);
+  margin-top: 0.25rem;
+}
+
+.error-msg[hidden] {
+  display: none;
+}
+
+/* ============================================================
+   Todo List Widget
+   Requirements: 3.1, 3.4, 5.2, 5.3
+   ============================================================ */
+#todo-form {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+#todo-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: calc(var(--radius) / 2);
+  color: var(--color-text);
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+}
+
+#todo-input::placeholder {
+  color: var(--color-muted);
+}
+
+#todo-form button[type="submit"] {
+  padding: 0.5rem 1rem;
+  background-color: var(--color-accent);
+  color: #fff;
+  border: none;
+  border-radius: calc(var(--radius) / 2);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 80ms ease;
+  white-space: nowrap;
+}
+
+#todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  overflow-y: auto;
+}
+
+#todo-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: calc(var(--radius) / 2);
+}
+
+#todo-list li.completed span {
+  text-decoration: line-through;
+  color: var(--color-muted);
+}
+
+#todo-list li button {
+  padding: 0.2rem 0.45rem;
+  border: none;
+  border-radius: calc(var(--radius) / 3);
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition: background-color 80ms ease;
+  line-height: 1;
+}
+
+#todo-list li button[data-action="toggle"] {
+  background-color: var(--color-border);
+  color: var(--color-text);
+}
+
+#todo-list li button[data-action="edit"],
+#todo-list li button[data-action="confirm"] {
+  background-color: var(--color-accent);
+  color: #fff;
+}
+
+#todo-list li button[data-action="delete"],
+#todo-list li button[data-action="cancel"] {
+  background-color: var(--color-danger);
+  color: #fff;
+}
+
+#todo-list li input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  padding: 0.25rem 0.5rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-accent);
+  border-radius: calc(var(--radius) / 3);
+  color: var(--color-text);
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+}
+
+.error-msg {
+  color: var(--color-danger);
+  font-size: 0.8rem;
+  display: none;
+}
+
+.error-msg:not([hidden]) {
+  display: inline;
+}
+
+/* ============================================================
+   Quick Links Widget
+   Requirements: 7.1, 8.1
+   ============================================================ */
+#links-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.link-card {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: calc(var(--radius) / 2);
+  transition: border-color 80ms ease;
+}
+
+.link-card:hover {
+  border-color: var(--color-accent);
+}
+
+.link-card a {
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.link-card a:hover {
+  color: var(--color-accent);
+}
+
+.link-card button[data-action="delete"] {
+  padding: 0.2rem 0.45rem;
+  background-color: var(--color-danger);
+  color: #fff;
+  border: none;
+  border-radius: calc(var(--radius) / 3);
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition: background-color 80ms ease;
+  line-height: 1;
+}
+
+#links-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  border-top: 1px solid var(--color-border);
+  padding-top: 0.75rem;
+  margin-top: auto;
+}
+
+#links-label,
+#links-url {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: calc(var(--radius) / 2);
+  color: var(--color-text);
+  font-size: 0.85rem;
+  font-family: var(--font-sans);
+}
+
+#links-label::placeholder,
+#links-url::placeholder {
+  color: var(--color-muted);
+}
+
+#links-form button[type="submit"] {
+  padding: 0.5rem 1rem;
+  background-color: var(--color-accent);
+  color: #fff;
+  border: none;
+  border-radius: calc(var(--radius) / 2);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 80ms ease;
+}
